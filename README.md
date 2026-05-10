@@ -59,4 +59,4 @@ PORT=5000
 
 ## Author
 
-Harsh Vardhan Arya
+Harshvardhan Arya
