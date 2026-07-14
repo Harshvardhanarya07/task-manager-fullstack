@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
+
 import axios from "axios";
+import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
-
   const [editId, setEditId] = useState(null);
   const [editText, setEditText] = useState("");
 
-  const API = "http://localhost:5000/api/tasks";
+  const API = "http://127.0.0.1:5000/api/tasks";
 
   useEffect(() => {
     fetchTasks();
@@ -55,51 +56,75 @@ function App() {
   };
 
   return (
-    <div style={{ textAlign: "center" }}>
+    <div className="container">
       <h1>Task Manager</h1>
 
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Enter task"
-      />
-      <button onClick={addTask}>Add</button>
+      <div className="input-box">
+        <input
+          type="text"
+          placeholder="Enter Task"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
 
-      <ul style={{ listStyle: "none", padding: 0 }}>
+        <button onClick={addTask}>Add Task</button>
+      </div>
+
+      <ul className="task-list">
         {tasks.map((task) => (
-          <li key={task._id} style={{ margin: "10px" }}>
+          <li key={task._id} className="task-item">
             {editId === task._id ? (
               <>
                 <input
-                  value={editText}
-                  onChange={(e) => setEditText(e.target.value)}
+                  type="text"
+                  placeholder="Enter Task"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      addTask();
+                    }
+                  }}
                 />
-                <button onClick={() => updateTask(task._id)}>Save</button>
+
+                <div className="buttons">
+                  <button
+                    className="save-btn"
+                    onClick={() => updateTask(task._id)}
+                  >
+                    Save
+                  </button>
+                </div>
               </>
             ) : (
-              <span
-                onClick={() => toggleTask(task._id)}
-                style={{
-                  textDecoration: task.completed ? "line-through" : "none",
-                  cursor: "pointer",
-                  marginRight: "10px",
-                }}
-              >
-                {task.title}
-              </span>
+              <>
+                <span
+                  className={`task-title ${task.completed ? "completed" : ""}`}
+                  onClick={() => toggleTask(task._id)}
+                >
+                  {task.title}
+                </span>
+
+                <div className="buttons">
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteTask(task._id)}
+                  >
+                    Delete
+                  </button>
+
+                  <button
+                    className="edit-btn"
+                    onClick={() => {
+                      setEditId(task._id);
+                      setEditText(task.title);
+                    }}
+                  >
+                    Edit
+                  </button>
+                </div>
+              </>
             )}
-
-            <button onClick={() => deleteTask(task._id)}>Delete</button>
-
-            <button
-              onClick={() => {
-                setEditId(task._id);
-                setEditText(task.title);
-              }}
-              style={{ marginLeft: "5px" }}
-            >
-              Edit
-            </button>
           </li>
         ))}
       </ul>

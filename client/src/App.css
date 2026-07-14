@@ -1,38 +1,188 @@
-.App {
-  text-align: center;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body{
+    background:#f4f6f9;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.container{
+    width:90%;
+    max-width:700px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#222;
 }
 
-.App-link {
-  color: #61dafb;
+/* Input */
+
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.input-box input{
+    flex:1;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+.input-box input:focus{
+    border-color:#007bff;
+}
+
+.input-box button{
+    padding:12px 22px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.input-box button:hover{
+    background:#0056b3;
+}
+
+/* Task List */
+
+.task-list{
+    list-style:none;
+}
+
+.task-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#fafafa;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+}
+
+.task-title{
+    flex:1;
+    cursor:pointer;
+    font-size:17px;
+    word-break:break-word;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.buttons{
+    display:flex;
+    gap:8px;
+}
+
+.buttons button{
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+}
+
+.delete-btn:hover{
+    background:#b02a37;
+}
+
+.edit-btn{
+    background:#ffc107;
+}
+
+.edit-btn:hover{
+    background:#d39e00;
+}
+
+.save-btn{
+    background:#28a745;
+    color:white;
+}
+
+.save-btn:hover{
+    background:#1e7e34;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.container{
+    width:95%;
+    padding:20px;
+}
+
+.input-box{
+    flex-direction:column;
+}
+
+.input-box button{
+    width:100%;
+}
+
+.task-item{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+}
+
+.buttons{
+    width:100%;
+}
+
+.buttons button{
+    flex:1;
+}
+
+}
+
+/* Small Mobile */
+
+@media(max-width:480px){
+
+h1{
+    font-size:28px;
+}
+
+.input-box input{
+    font-size:15px;
+}
+
+.task-title{
+    font-size:16px;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.buttons button{
+    width:100%;
+}
+
 }
