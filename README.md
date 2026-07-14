@@ -1,62 +1,59 @@
-# Task Manager Fullstack App
 
-A fullstack task management web application built using MERN stack.
+# Task Manager (MERN Stack)
+
+A full-stack Task Manager application built using the MERN Stack.
 
 ## Features
 
-- Add tasks
-- Update tasks
-- Delete tasks
-- Mark tasks as completed
-- Responsive UI
+- Add Task
+- Edit Task
+- Delete Task
+- Mark Task as Completed
+- Data stored in MongoDB
+- Responsive User Interface
 
 ## Tech Stack
 
-### Frontend
 - React.js
-- CSS
-- Axios
-
-### Backend
 - Node.js
 - Express.js
-
-### Database
 - MongoDB
+- Axios
+- CSS
+
+## Project Structure
+
+```
+task-manager
+│
+├── client
+│   ├── src
+│   └── public
+│
+└── server
+    ├── models
+    ├── routes
+    └── server.js
+```
 
 ## Installation
 
-### Clone the repository
+### Backend
 
 ```bash
-git clone https://github.com/Harshvardhanarya07/task-manager-fullstack.git
-```
-
-### Frontend setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Backend setup
-
-```bash
-cd backend
+cd server
 npm install
 npm start
 ```
 
-## Environment Variables
+### Frontend
 
-Create a `.env` file in backend folder and add:
-
-```env
-MONGO_URI=your_mongodb_connection
-PORT=5000
+```bash
+cd client
+npm install
+npm start
 ```
 
-## Author
+##  Author
 
-Harshvardhan Arya
+**Harshvardhan Arya**
